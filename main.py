@@ -28,6 +28,12 @@ process.stdout.write(JSON.stringify(sorted) + "\n");
 
 
 def main() -> None:
+    # Fail fast if the entry ever drifts outside the 1-1000 character
+    # gate, instead of writing a program the judge would reject.
+    if not 1 <= len(ENTRY) <= 1000:
+        raise ValueError(
+            f"ENTRY length {len(ENTRY)} is outside the 1-1000 character gate"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
